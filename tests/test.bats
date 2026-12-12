@@ -38,7 +38,8 @@ setup() {
   assert_success
 
   echo "# Setting up Drupal project via composer ${PROJNAME} in $(pwd)" >&3
-  run ddev composer create-project -n --no-install drupal/recommended-project >/dev/null
+  # The imported database fixture is from Drupal 11.
+  run ddev composer create-project -n --no-install 'drupal/recommended-project:^11' >/dev/null
   assert_success
   run ddev composer require -n --no-install drush/drush:* drupal/search_api_solr >/dev/null
   assert_success
