@@ -5,12 +5,18 @@
 
 # DDEV Drupal Solr
 
+> [!IMPORTANT]
+> **Use [ddev/ddev-solr](https://github.com/ddev/ddev-solr) for new projects.** It is the recommended and maintained Apache Solr add-on for DDEV, including for Drupal. See its [Drupal and Search API Solr](https://github.com/ddev/ddev-solr#drupal-and-search-api-solr) instructions.
+>
+> Use `ddev-drupal-solr` only if you need Solr in "classic standalone" mode, or Solr 7 for Drupal 7.
+
 ## What is the difference between this and ddev-solr
 
-Please consider using [ddev/ddev-solr](https://github.com/ddev/ddev-solr), which runs Solr in the modern "Cloud" mode. This is the recommended and maintained Apache Solr integration. `ddev-solr` offers several advantages. If you are using Drupal, the biggest advantage
-is that you can update the Solr Configset from the UI or with a Drush command everytime you update `search_api_solr`.
-
-The current addon runs in "classic standalone" mode. It is probably simpler at first to setup, but comes with the added maintenance steps for configsets. Most Solr hosting service providers run "Solr Cloud" as a backend.
+| | [ddev-solr](https://github.com/ddev/ddev-solr) (recommended) | ddev-drupal-solr |
+| --- | --- | --- |
+| Solr mode | Modern "Cloud" mode, which most Solr hosting providers run | "Classic standalone" mode |
+| Default Solr version | Solr 9 | Solr 8, which is [end of life](https://solr.apache.org/downloads.html) |
+| Configset update after a `search_api_solr` update | Click "Upload Configset" in the Drupal UI, or run a Drush command | Download `config.zip`, copy the files to `.ddev/solr/conf/`, and restart DDEV |
 
 ## Overview
 
