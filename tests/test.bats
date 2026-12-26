@@ -42,7 +42,7 @@ setup() {
   # The imported database fixture is from Drupal 11.
   run ddev composer create-project -n --no-install 'drupal/recommended-project:^11' >/dev/null
   assert_success
-  run ddev composer require -n --no-install drush/drush:* drupal/search_api_solr >/dev/null
+  run ddev composer require -n --no-install 'drush/drush:^13' drupal/search_api_solr >/dev/null
   assert_success
   run ddev composer config --append -- allow-plugins true
   assert_success
