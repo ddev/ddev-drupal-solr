@@ -72,8 +72,7 @@ services:
       # used if the core has previously been created.
       - ./solr:/solr-conf
 
-      - ".:/mnt/ddev_config"
-      - ddev-global-cache:/mnt/ddev-global-cache
+      - ".:/mnt/ddev_config:ro"
 
       # solr-configupdate.sh copies fresh configuration files into the
       # solr container on each
